@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Sunshine</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Fonts */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+            /* Soft pastel gradient background: blush pink, warm cream, soft lavender */
+            background: linear-gradient(135deg, #ffe4e6 0%, #fef3c7 48%, #f3e8ff 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 16s ease infinite;
+        }
+
+        .font-serif-romantic {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating background hearts */
+        .bg-heart {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 1;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.8) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.45;
+            }
+            85% {
+                opacity: 0.35;
+            }
+            100% {
+                transform: translateY(-110vh) scale(1.1) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        /* Balloon wrapper & gentle bobbing */
+        .balloon-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            -webkit-tap-highlight-color: transparent;
+            z-index: 10;
+        }
+
+        .balloon-wrapper:hover {
+            transform: scale(1.08) translateY(-6px);
+        }
+
+        .balloon-wrapper:active {
+            transform: scale(0.92);
+        }
+
+        .balloon-float-1 { animation: bob1 4.2s ease-in-out infinite; }
+        .balloon-float-2 { animation: bob2 4.8s ease-in-out infinite; }
+        .balloon-float-3 { animation: bob3 3.9s ease-in-out infinite; }
+        .balloon-float-4 { animation: bob4 5.1s ease-in-out infinite; }
+        .balloon-float-5 { animation: bob5 4.4s ease-in-out infinite; }
+        .balloon-float-6 { animation: bob6 4.6s ease-in-out infinite; }
+        .balloon-float-7 { animation: bob7 3.8s ease-in-out infinite; }
+        .balloon-float-8 { animation: bob8 5.0s ease-in-out infinite; }
+        .balloon-float-9 { animation: bob9 4.3s ease-in-out infinite; }
+
+        @keyframes bob1 { 0%, 100% { transform: translateY(0px) rotate(-2deg); } 50% { transform: translateY(-12px) rotate(2deg); } }
+        @keyframes bob2 { 0%, 100% { transform: translateY(-4px) rotate(2deg); } 50% { transform: translateY(-15px) rotate(-2deg); } }
+        @keyframes bob3 { 0%, 100% { transform: translateY(0px) rotate(-1deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+        @keyframes bob4 { 0%, 100% { transform: translateY(-5px) rotate(1deg); } 50% { transform: translateY(-14px) rotate(-3deg); } }
+        @keyframes bob5 { 0%, 100% { transform: translateY(-2px) rotate(-2deg); } 50% { transform: translateY(-13px) rotate(2deg); } }
+        @keyframes bob6 { 0%, 100% { transform: translateY(-3px) rotate(2deg); } 50% { transform: translateY(-16px) rotate(-1deg); } }
+        @keyframes bob7 { 0%, 100% { transform: translateY(0px) rotate(-3deg); } 50% { transform: translateY(-11px) rotate(2deg); } }
+        @keyframes bob8 { 0%, 100% { transform: translateY(-6px) rotate(1deg); } 50% { transform: translateY(-15px) rotate(-2deg); } }
+        @keyframes bob9 { 0%, 100% { transform: translateY(-1px) rotate(-1deg); } 50% { transform: translateY(-12px) rotate(3deg); } }
+
+        /* Balloon pop animation */
+        .balloon-pop {
+            animation: popOut 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards !important;
+            pointer-events: none;
+        }
+
+        @keyframes popOut {
+            0% { transform: scale(1); opacity: 1; }
+            45% { transform: scale(1.28); opacity: 0.9; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        /* Glossy balloon highlight */
+        .balloon-svg {
+            filter: drop-shadow(0 12px 18px rgba(131, 90, 110, 0.18));
+        }
+
+        /* Message card fade & slide */
+        .card-enter {
+            animation: cardFadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes cardFadeIn {
+            0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Heartbeat animation for the final screen */
+        .heartbeat {
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.18); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.14); }
+            70% { transform: scale(1); }
+        }
+
+        /* Confetti particle */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen w-full flex flex-col items-center justify-between p-4 sm:p-6 relative overflow-hidden">
+
+    <!-- Floating background hearts container -->
+    <div id="hearts-container" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- Opening Intro Screen ("Click Me" Envelope) -->
+    <div id="intro-screen" class="fixed inset-0 z-40 flex flex-col items-center justify-center p-6 text-center transition-all duration-700">
+        <div class="bg-white/80 backdrop-blur-lg border border-white shadow-2xl rounded-3xl p-8 sm:p-10 max-w-sm w-full card-enter">
+            <div class="flex justify-center mb-5">
+                <div class="w-20 h-20 rounded-full bg-rose-100 flex items-center justify-center shadow-inner heartbeat">
+                    <svg class="w-10 h-10 text-rose-500" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z" />
+                        <path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z" />
+                    </svg>
+                </div>
+            </div>
+            <h1 class="font-serif-romantic text-3xl text-rose-600 font-semibold mb-2">
+                Hey, my love...
+            </h1>
+            <p class="text-slate-600 text-sm mb-7">
+                I made a little something for you because I'm really sorry.
+            </p>
+            <button id="start-btn" class="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-rose-400 to-pink-500 hover:from-rose-500 hover:to-pink-600 active:scale-95 text-white font-semibold text-base shadow-lg shadow-rose-300/60 transition-all duration-200 cursor-pointer">
+                Click Me 💌
+            </button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="w-full max-w-xl text-center pt-3 sm:pt-6 z-20 transition-opacity duration-700 opacity-0 pointer-events-none" id="header-section">
+        <p class="font-serif-romantic text-2xl sm:text-4xl text-rose-600 font-semibold drop-shadow-sm">
+            Hey, I made this for you...
+        </p>
+        <p class="text-xs sm:text-sm text-purple-900/70 font-medium mt-1 tracking-wide">
+            Tap each balloon to pop it
+        </p>
+        <!-- Progress text & dots -->
+        <div class="flex flex-col items-center justify-center gap-2 mt-3">
+            <span id="progress-text" class="text-xs font-semibold text-rose-500 bg-white/70 px-3 py-1 rounded-full shadow-sm">
+                0 / 8 popped
+            </span>
+            <div class="flex items-center justify-center gap-2 flex-wrap" id="progress-dots">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Interactive Stage -->
+    <main class="w-full max-w-3xl flex-1 flex flex-col items-center justify-center relative z-20 my-2">
+        
+        <!-- Balloons Container -->
+        <div id="balloons-stage" class="hidden w-full flex flex-wrap items-center justify-center gap-3 sm:gap-6 px-2 py-3 transition-all duration-500">
+            <!-- Balloons rendered dynamically via JS -->
+        </div>
+
+        <!-- Final Heartfelt Screen (revealed after all 8 are popped) -->
+        <div id="final-screen" class="hidden w-full max-w-md px-4 text-center">
+            <div class="bg-white/85 backdrop-blur-lg border border-white shadow-2xl rounded-3xl p-7 sm:p-10 card-enter">
+                <!-- Animated Sunflower for My Sunshine -->
+                <div class="flex justify-center mb-4">
+                    <svg class="w-20 h-20 sm:w-24 sm:h-24 heartbeat drop-shadow-md" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Sunflower">
+                        <!-- Stem & Leaves -->
+                        <path d="M60 68 C60 88, 60 100, 60 116" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M60 95 C46 95, 38 86, 40 78 C49 78, 57 85, 60 95 Z" fill="#22c55e"/>
+                        <path d="M60 92 C74 92, 82 83, 80 75 C71 75, 63 82, 60 92 Z" fill="#22c55e"/>
+                        <!-- Outer Petals -->
+                        <g fill="#facc15" stroke="#eab308" stroke-width="1">
+                            <ellipse cx="60" cy="22" rx="8" ry="16"/>
+                            <ellipse cx="60" cy="78" rx="8" ry="16"/>
+                            <ellipse cx="32" cy="50" rx="16" ry="8"/>
+                            <ellipse cx="88" cy="50" rx="16" ry="8"/>
+                            <ellipse cx="40" cy="30" rx="8" ry="15" transform="rotate(-45 40 30)"/>
+                            <ellipse cx="80" cy="70" rx="8" ry="15" transform="rotate(-45 80 70)"/>
+                            <ellipse cx="80" cy="30" rx="8" ry="15" transform="rotate(45 80 30)"/>
+                            <ellipse cx="40" cy="70" rx="8" ry="15" transform="rotate(45 40 70)"/>
+                        </g>
+                        <!-- Inner Petals -->
+                        <g fill="#fde047">
+                            <ellipse cx="49" cy="24" rx="6" ry="13" transform="rotate(-22 49 24)"/>
+                            <ellipse cx="71" cy="24" rx="6" ry="13" transform="rotate(22 71 24)"/>
+                            <ellipse cx="86" cy="39" rx="13" ry="6" transform="rotate(-22 86 39)"/>
+                            <ellipse cx="86" cy="61" rx="13" ry="6" transform="rotate(22 86 61)"/>
+                            <ellipse cx="71" cy="76" rx="6" ry="13" transform="rotate(-22 71 76)"/>
+                            <ellipse cx="49" cy="76" rx="6" ry="13" transform="rotate(22 49 76)"/>
+                            <ellipse cx="34" cy="61" rx="13" ry="6" transform="rotate(-22 34 61)"/>
+                            <ellipse cx="34" cy="39" rx="13" ry="6" transform="rotate(22 34 39)"/>
+                        </g>
+                        <!-- Sunflower Center -->
+                        <circle cx="60" cy="50" r="16" fill="#78350f"/>
+                        <circle cx="60" cy="50" r="13" fill="#92400e"/>
+                        <!-- Seed Dots -->
+                        <circle cx="55" cy="45" r="1.5" fill="#d97706"/>
+                        <circle cx="65" cy="45" r="1.5" fill="#d97706"/>
+                        <circle cx="60" cy="50" r="1.5" fill="#f59e0b"/>
+                        <circle cx="54" cy="54" r="1.5" fill="#d97706"/>
+                        <circle cx="66" cy="54" r="1.5" fill="#d97706"/>
+                        <circle cx="60" cy="57" r="1.5" fill="#d97706"/>
+                        <circle cx="60" cy="42" r="1.5" fill="#d97706"/>
+                    </svg>
+                </div>
+
+                <h1 class="font-serif-romantic text-3xl sm:text-4xl text-rose-600 font-semibold leading-tight mb-4">
+                    I'm All Yours, My Sunshine 🌻
+                </h1>
+
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-7">
+                    I’m all yours. You have every right to scold me, roast me, or punish me however you want—just never, ever leave me, my Sunshine.
+                </p>
+
+                <button id="replay-btn" class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-gradient-to-r from-rose-400 to-pink-500 hover:from-rose-500 hover:to-pink-600 active:scale-95 text-white font-semibold shadow-lg shadow-rose-300/50 transition-all duration-200 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    Replay
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Message / Photo Modal Overlay -->
+    <div id="message-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-rose-950/35 backdrop-blur-sm">
+        <div id="modal-card" class="w-full max-w-sm sm:max-w-md bg-white/95 backdrop-blur-md border border-white shadow-2xl rounded-3xl p-5 sm:p-6 text-center card-enter max-h-[90vh] overflow-y-auto">
+            <!-- Photo container (shown only for photo balloons) -->
+            <div id="modal-photo-wrapper" class="hidden mb-4 rounded-2xl overflow-hidden bg-rose-50/70 border border-rose-100 shadow-inner">
+                <img id="modal-photo" src="" alt="Us" class="w-full max-h-64 sm:max-h-72 object-contain mx-auto">
+            </div>
+
+            <!-- Decorative heart icon for text-only balloons -->
+            <div id="modal-heart-icon" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-rose-100 text-rose-500 mb-3 shadow-inner">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+
+            <p id="modal-message-text" class="font-serif-romantic text-lg sm:text-xl text-slate-800 leading-relaxed font-medium"></p>
+            <p id="modal-counter" class="text-xs text-rose-400 font-semibold mt-3 tracking-wider uppercase"></p>
+
+            <button id="modal-close-btn" class="mt-5 w-full sm:w-auto px-7 py-2.5 rounded-full bg-gradient-to-r from-rose-400 to-pink-500 hover:from-rose-500 hover:to-pink-600 active:scale-95 text-white text-sm font-semibold shadow-md shadow-rose-200 transition-all duration-200 cursor-pointer">
+                Next Balloon
+            </button>
+        </div>
+    </div>
+
+    <!-- Subtle Footer -->
+    <footer class="w-full text-center pb-3 z-20">
+        <p class="text-xs text-purple-900/45 font-medium">always yours</p>
+    </footer>
+
+    <script>
+        // 8 Balloon Contents: 4 heartfelt apology messages + 4 couple photo cards
+        const BALLOON_ITEMS = [
+            {
+                type: 'text',
+                text: "I’m not always perfect, and I mess up sometimes—but you know how much I love you."
+            },
+            {
+                type: 'text',
+                text: "I promise to listen better and be more patient."
+            },
+            {
+                type: 'text',
+                text: "You mean the world to me, and seeing you hurt because of me breaks my heart."
+            },
+            {
+                type: 'text',
+                text: "Please give me a chance to make it up to you and see that beautiful smile again."
+            },
+            {
+                type: 'photo',
+                src: 'image_b6c2c9.jpg',
+                text: "Be chipku like this and love me more 💕"
+            },
+            {
+                type: 'photo',
+                src: 'image_b6c28d.jpg',
+                text: "See how good we look together? I need you every single time."
+            },
+            {
+                type: 'photo',
+                src: 'image_b6c24b.jpg',
+                text: "Happy me had no idea I was going to make my girl angry... I’m so sorry!"
+            },
+            {
+                type: 'photo',
+                src: 'image_b6c215.jpg',
+                text: "Even if I don’t feel like talking or I’m upset in any phase of my life, just come into my personal space like this and make everything okay."
+            }
+        ];
+
+        // 8 Glossy balloon color styles
+        const BALLOON_STYLES = [
+            { main: '#fb7185', light: '#fecdd3', dark: '#e11d48', knot: '#f43f5e' }, // Soft Rose
+            { main: '#f472b6', light: '#fbcfe8', dark: '#db2777', knot: '#ec4899' }, // Dusty Pink
+            { main: '#fdba74', light: '#ffedd5', dark: '#ea580c', knot: '#fb923c' }, // Peach
+            { main: '#c4b5fd', light: '#ede9fe', dark: '#7c3aed', knot: '#a78bfa' }, // Lavender
+            { main: '#fcd34d', light: '#fef3c7', dark: '#d97706', knot: '#fbbf24' }, // Warm Gold
+            { main: '#fb923c', light: '#ffedd5', dark: '#c2410c', knot: '#f97316' }, // Coral
+            { main: '#7dd3fc', light: '#e0f2fe', dark: '#0284c7', knot: '#38bdf8' }, // Sky Blue
+            { main: '#e879f9', light: '#fae8ff', dark: '#a21caf', knot: '#d946ef' }  // Soft Berry
+        ];
+
+        let poppedCount = 0;
+
+        // DOM Elements
+        const heartsContainer = document.getElementById('hearts-container');
+        const introScreen = document.getElementById('intro-screen');
+        const startBtn = document.getElementById('start-btn');
+        const balloonsStage = document.getElementById('balloons-stage');
+        const progressDots = document.getElementById('progress-dots');
+        const progressText = document.getElementById('progress-text');
+        const finalScreen = document.getElementById('final-screen');
+        const headerSection = document.getElementById('header-section');
+        const replayBtn = document.getElementById('replay-btn');
+
+        // Modal Elements
+        const messageModal = document.getElementById('message-modal');
+        const modalCard = document.getElementById('modal-card');
+        const modalPhotoWrapper = document.getElementById('modal-photo-wrapper');
+        const modalPhoto = document.getElementById('modal-photo');
+        const modalHeartIcon = document.getElementById('modal-heart-icon');
+        const modalMessageText = document.getElementById('modal-message-text');
+        const modalCounter = document.getElementById('modal-counter');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+
+        /**
+         * Creates subtle floating hearts in the background
+         */
+        function initBackgroundHearts() {
+            heartsContainer.innerHTML = '';
+            const heartColors = ['#fda4af', '#f9a8d4', '#fbcfe8', '#e9d5ff', '#fde68a'];
+            for (let i = 0; i < 16; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'bg-heart';
+                const size = 14 + Math.random() * 18;
+                const color = heartColors[Math.floor(Math.random() * heartColors.length)];
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.width = `${size}px`;
+                heart.style.height = `${size}px`;
+                heart.style.animationDuration = `${10 + Math.random() * 12}s`;
+                heart.style.animationDelay = `${Math.random() * 8}s`;
+                heart.innerHTML = `<svg viewBox="0 0 24 24" fill="${color}" class="w-full h-full"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        /**
+         * Triggers a celebratory burst of confetti and mini hearts
+         */
+        function triggerConfettiBurst(originX, originY, baseColor) {
+            const colors = [baseColor, '#fda4af', '#fbcfe8', '#fef08a', '#ddd6fe', '#ffffff'];
+            const particleCount = 24;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const isHeart = Math.random() > 0.45;
+                const size = isHeart ? 10 + Math.random() * 8 : 6 + Math.random() * 6;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+
+                particle.style.left = `${originX}px`;
+                particle.style.top = `${originY}px`;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+
+                if (isHeart) {
+                    particle.style.background = 'transparent';
+                    particle.innerHTML = `<svg viewBox="0 0 24 24" fill="${color}" class="w-full h-full"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+                } else {
+                    particle.style.backgroundColor = color;
+                    particle.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                }
+
+                document.body.appendChild(particle);
+
+                // Physics animation
+                const angle = (Math.PI * 2 * i) / particleCount + (Math.random() - 0.5) * 0.5;
+                const velocity = 60 + Math.random() * 110;
+                const destX = Math.cos(angle) * velocity;
+                const destY = Math.sin(angle) * velocity - 35;
+                const rotation = (Math.random() - 0.5) * 540;
+
+                const animation = particle.animate([
+                    { transform: 'translate(-50%, -50%) scale(1) rotate(0deg)', opacity: 1 },
+                    { transform: `translate(calc(-50% + ${destX}px), calc(-50% + ${destY}px)) scale(0.4) rotate(${rotation}deg)`, opacity: 0 }
+                ], {
+                    duration: 700 + Math.random() * 350,
+                    easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                    fill: 'forwards'
+                });
+
+                animation.onfinish = () => particle.remove();
+            }
+        }
+
+        /**
+         * Renders the 8 progress dots and counter in the header
+         */
+        function renderProgressDots() {
+            progressText.textContent = `${poppedCount} / ${BALLOON_ITEMS.length} popped`;
+            progressDots.innerHTML = '';
+            for (let i = 0; i < BALLOON_ITEMS.length; i++) {
+                const dot = document.createElement('span');
+                dot.className = 'w-2.5 h-2.5 rounded-full transition-all duration-500 ' +
+                    (i < poppedCount ? 'bg-rose-400 scale-110 shadow-sm' : 'bg-white/75 border border-rose-200');
+                progressDots.appendChild(dot);
+            }
+        }
+
+        /**
+         * Builds the SVG markup for a glossy balloon with a curved string
+         */
+        function createBalloonSVG(style, index, isPhoto) {
+            const gradId = `balloonGrad-${index}`;
+            const badge = isPhoto
+                ? `<circle cx="50" cy="52" r="11" fill="rgba(255,255,255,0.32)" />
+                   <path d="M45 50.5a1.5 1.5 0 0 1 1.5-1.5h1.2l.8-1.2h3l.8 1.2h1.2A1.5 1.5 0 0 1 55 50.5v5a1.5 1.5 0 0 1-1.5 1.5h-7a1.5 1.5 0 0 1-1.5-1.5v-5z" fill="rgba(255,255,255,0.88)"/>
+                   <circle cx="50" cy="53" r="2.2" fill="${style.dark}"/>`
+                : '';
+
+            return `
+                <svg class="balloon-svg w-16 h-24 sm:w-20 sm:h-32 md:w-24 md:h-36 overflow-visible" viewBox="0 0 100 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="${gradId}" cx="32%" cy="28%" r="65%">
+                            <stop offset="0%" stop-color="${style.light}" />
+                            <stop offset="55%" stop-color="${style.main}" />
+                            <stop offset="100%" stop-color="${style.dark}" />
+                        </radialGradient>
+                    </defs>
+                    <!-- String -->
+                    <path d="M50 104 C44 120, 58 134, 48 152" stroke="rgba(148, 110, 128, 0.55)" stroke-width="2" stroke-linecap="round" fill="none"/>
+                    <!-- Knot -->
+                    <path d="M44 103 L56 103 L52 96 L48 96 Z" fill="${style.knot}"/>
+                    <!-- Balloon Body -->
+                    <ellipse cx="50" cy="52" rx="38" ry="46" fill="url(#${gradId})"/>
+                    <!-- Soft Glossy Reflection -->
+                    <ellipse cx="34" cy="34" rx="8" ry="15" transform="rotate(-22 34 34)" fill="rgba(255, 255, 255, 0.55)"/>
+                    <circle cx="29" cy="53" r="3.5" fill="rgba(255, 255, 255, 0.4)"/>
+                    ${badge}
+                </svg>
+            `;
+        }
+
+        /**
+         * Opens the modal with the revealed message (and photo if applicable)
+         */
+        function openMessageModal(item) {
+            if (item.type === 'photo') {
+                modalPhoto.src = item.src;
+                modalPhotoWrapper.classList.remove('hidden');
+                modalHeartIcon.classList.add('hidden');
+            } else {
+                modalPhotoWrapper.classList.add('hidden');
+                modalPhoto.src = '';
+                modalHeartIcon.classList.remove('hidden');
+            }
+
+            modalMessageText.textContent = item.text;
+            modalCounter.textContent = `${poppedCount} of ${BALLOON_ITEMS.length}`;
+            modalCloseBtn.textContent = poppedCount === BALLOON_ITEMS.length ? 'See My Final Note ❤️' : 'Next Balloon';
+
+            // Restart entrance animation
+            modalCard.classList.remove('card-enter');
+            void modalCard.offsetWidth;
+            modalCard.classList.add('card-enter');
+
+            messageModal.classList.remove('hidden');
+            messageModal.classList.add('flex');
+        }
+
+        /**
+         * Closes the message modal and shows final screen if all balloons are popped
+         */
+        function closeMessageModal() {
+            messageModal.classList.add('hidden');
+            messageModal.classList.remove('flex');
+
+            if (poppedCount === BALLOON_ITEMS.length) {
+                setTimeout(showFinalScreen, 350);
+            }
+        }
+
+        /**
+         * Handles popping a balloon
+         */
+        function handlePop(wrapper, style, item) {
+            if (wrapper.classList.contains('balloon-pop')) return;
+
+            const rect = wrapper.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height * 0.4;
+
+            triggerConfettiBurst(centerX, centerY, style.main);
+
+            wrapper.classList.add('balloon-pop');
+            poppedCount++;
+            renderProgressDots();
+
+            setTimeout(() => {
+                wrapper.style.visibility = 'hidden';
+                wrapper.style.width = '0px';
+                wrapper.style.margin = '0px';
+                wrapper.style.overflow = 'hidden';
+                wrapper.remove();
+                openMessageModal(item);
+            }, 260);
+        }
+
+        /**
+         * Smoothly reveals the final heartfelt screen
+         */
+        function showFinalScreen() {
+            balloonsStage.classList.add('hidden');
+            headerSection.classList.add('opacity-0');
+
+            const w = window.innerWidth / 2;
+            const h = window.innerHeight / 2;
+            triggerConfettiBurst(w, h, '#fb7185');
+
+            finalScreen.classList.remove('hidden');
+        }
+
+        /**
+         * Initializes / resets the balloons experience
+         */
+        function initBalloons() {
+            poppedCount = 0;
+            finalScreen.classList.add('hidden');
+            messageModal.classList.add('hidden');
+            messageModal.classList.remove('flex');
+            balloonsStage.classList.remove('hidden');
+            headerSection.classList.remove('opacity-0', 'pointer-events-none');
+            balloonsStage.innerHTML = '';
+
+            renderProgressDots();
+
+            BALLOON_ITEMS.forEach((item, index) => {
+                const style = BALLOON_STYLES[index % BALLOON_STYLES.length];
+                const wrapper = document.createElement('div');
+                wrapper.className = `balloon-wrapper balloon-float-${index + 1} p-1`;
+                wrapper.setAttribute('role', 'button');
+                wrapper.setAttribute('aria-label', `Tap balloon ${index + 1}`);
+                wrapper.innerHTML = createBalloonSVG(style, index, item.type === 'photo');
+
+                wrapper.addEventListener('click', () => handlePop(wrapper, style, item));
+                balloonsStage.appendChild(wrapper);
+            });
+        }
+
+        // Handle "Click Me" intro button
+        startBtn.addEventListener('click', () => {
+            const rect = startBtn.getBoundingClientRect();
+            triggerConfettiBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, '#fb7185');
+            introScreen.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
+            setTimeout(() => {
+                introScreen.classList.add('hidden');
+                initBalloons();
+            }, 450);
+        });
+
+        modalCloseBtn.addEventListener('click', closeMessageModal);
+        replayBtn.addEventListener('click', initBalloons);
+
+        // Start floating hearts on load (wait for user to tap "Click Me")
+        window.onload = function() {
+            initBackgroundHearts();
+        };
+    </script>
+</body>
+</html>
